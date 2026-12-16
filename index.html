@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المعلم الوصفي بإيدك</title>
+<meta name="claude:search" content="درس تفاعلي بالعربي عن المعلم الوصفي في الهندسة الوصفية. تطوي المستوي الأفقي وتسحب المساقط وتقيس الطول الحقيقي وتحل تمارين، وفيه سبورة شبكية حرة ترسم عليها نقاط ومستقيمات وأشكال بقياساتها وتطويها بالفراغ. شكلها ورقة رسم معماري بشريط تبويب أسفل الشاشة، وفيها عرض ثلاثي الأبعاد لرسمات السبورة.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&family=Readex+Pro:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · custom: the drawing sheet · app screen · redesign: full · palette and faces kept from the user */
+/* critique: one sheet, one ink, four flat squares; glass only on the tab bar */
+/* waive 24b: 14px gutter matches the full-bleed offset; waive 29: the user asked for glass, kept on the tab bar only */
+:root{color-scheme:light;--paper:#F5EDE3;--sage:#BACBBD;--peach:#E6B190;--plum:#513E4B;--sheet:#fbf6ef;--ink:#513E4B;--soft:#6f5a68;--line:#e2d6c8;--h:#4f6f5a;--f:#9a5028;--red:#513E4B;--glass:#f5ede3c2;--major:#513e4b1f;--minor:#513e4b0d;--ease:cubic-bezier(.23,1,.32,1);--body:'Readex Pro',Tahoma,Arial,sans-serif;--head:'Noto Kufi Arabic',Tahoma,sans-serif;--small:'STIX Two Text','IBM Plex Sans Arabic',Tahoma,serif}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip;background:var(--paper);color:var(--ink);font:16px/1.7 var(--body)}
+body{background-image:linear-gradient(var(--major) 1px,transparent 1px),linear-gradient(90deg,var(--major) 1px,transparent 1px),linear-gradient(var(--minor) 1px,transparent 1px),linear-gradient(90deg,var(--minor) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+html{overflow-y:scroll;scrollbar-gutter:stable}
+.view,#panel,.bar button{min-width:0}
+main{width:100%;max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+h1{flex:1;min-width:0;font:700 24px/1.5 var(--head);overflow-wrap:break-word;text-wrap:balance}
+.mark{position:relative;width:60px;height:63px;flex:none}.mark b{position:absolute}
+.mark b:nth-child(1){left:2px;top:24px;width:38px;height:38px;background:var(--sheet);border:1px solid var(--plum)}
+.mark b:nth-child(2){left:18px;top:2px;width:22px;height:22px;background:var(--sage)}
+.mark b:nth-child(3){left:40px;top:7px;width:17px;height:17px;background:var(--peach)}
+.mark b:nth-child(4){left:40px;top:24px;width:12px;height:12px;background:var(--plum)}
+button{font:600 15px var(--small);color:var(--ink);background:var(--sheet);border:1px solid var(--plum);border-radius:3px;min-height:44px;padding:4px 14px;cursor:pointer;transition:transform .14s var(--ease),background-color .14s ease;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+button:disabled,input:disabled{background-color:var(--line);color:var(--soft);cursor:not-allowed}
+button[aria-pressed=true]{background:var(--plum);color:var(--paper)}
+:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+#wipe{border:0;background:none;text-decoration:underline;text-underline-offset:5px;padding:4px 0;font-size:14px}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--plum)}
+nav::before{content:"";position:absolute;top:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));right:0;width:20%;background:var(--sage);transform:translateX(calc(var(--i,0)*-100%));transition:transform .32s cubic-bezier(.32,.72,0,1)}
+nav button,nav button[aria-pressed=true]{position:relative;background:none;color:var(--ink);border:0;padding:4px 0;font-size:14px}
+.stage,#board>canvas{margin-inline:-14px}
+.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--paper)}
+svg,#cv{display:block;background:var(--sheet);border-block:1.5px solid var(--plum)}
+svg{width:100%;height:min(46vh,440px);direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#cv{width:calc(100% + 28px);height:min(52vh,480px);touch-action:none}
+text{font:600 15px var(--small);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
+.row{display:flex;gap:12px;align-items:center}
+.stage>.row,#board>.row{padding:8px 14px;border-bottom:1px solid var(--plum)}
+#board>.row{margin-inline:-14px}
+#play,#bplay{background:var(--plum);color:var(--paper);min-width:76px}
+b.n{display:inline-block;min-width:44px;direction:ltr;text-align:center;font:italic 600 19px var(--small)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--plum)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;background:var(--peach);border:2px solid var(--plum)}
+input[type=range]::-moz-range-track{height:2px;background:var(--plum)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:0;background:var(--peach);border:2px solid var(--plum)}
+#panel{padding-top:14px}#panel p{margin-bottom:10px}
+.muted{color:var(--soft);font-family:var(--small)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--plum);border:1px solid var(--plum);margin:0 0 12px}
+.grid button{border:0;border-radius:0}
+.out{margin-top:12px;background:var(--sage);padding:12px 14px;font-family:var(--small)}
+.out:empty{display:none}
+#board[hidden],.bar[hidden]{display:none}
+#v3{margin-inline:-14px;height:min(52vh,480px);background:var(--sheet);border-block:1.5px solid var(--plum);touch-action:none;direction:ltr;cursor:grab}#v3 canvas{display:block}
+.bar{display:flex;margin-bottom:10px}.bar button{flex:1;padding:4px;font-size:14px;border-radius:0;margin-inline-start:-1px}
+#info{min-height:4.6em;margin:10px 0;padding:10px 14px;background:var(--sage);font:500 15px/1.6 var(--small)}
+.view{animation:in .24s var(--ease)}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){button,nav::before{transition:none}.view{animation:none}}
+@media(prefers-reduced-transparency:reduce){nav{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<main>
+<header><i class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i><h1>المعلم الوصفي بإيدك</h1><button id="wipe">مسح الكل</button></header>
+<nav id="nav"></nav>
+<div id="lesson" class="view">
+<div class="stage">
+<svg id="s" viewBox="0 0 360 440" role="img" aria-label="لوحة المعلم الوصفي"></svg>
+<div class="row"><button id="play">اطوي</button><input id="t" type="range" min="0" max="90" aria-label="زاوية الطي"><b class="n" id="deg"></b></div>
+</div>
+<section id="panel"></section>
+</div>
+<noscript>هالصفحة بدها JavaScript.</noscript>
+<div id="board" class="view" hidden>
+<div class="bar seg"><button data-t="move">تحريك</button><button data-t="pt">نقطة</button><button data-t="ln">مستقيم</button><button data-t="sh">شكل</button><button data-t="del">ممحاة</button></div>
+<canvas id="cv" aria-label="شبكة الملحمة"></canvas>
+<div id="v3" hidden aria-label="عرض ثلاثي الأبعاد"></div>
+<div class="row"><button id="bplay">افتح</button><input id="bt" type="range" min="0" max="90" value="90" aria-label="زاوية الطي"><b class="n" id="bdeg">90°</b></div>
+<div class="bar"><button id="b3">شوف بالـ3D</button><button id="broof">مثال: سقف مايل</button></div>
+<p id="info" aria-live="polite"></p>
+<div class="bar"><button id="bu">تراجع</button><button id="bs">القفز 1</button><button id="bc">توسيط</button></div>
+</div>
+</main>
+
+<script>
+const $=i=>document.getElementById(i),svg=$('s');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V={t:0,x0:1,y0:2,z0:3,x1:-2.5,y1:3,z1:1},T={...V},vel={};
+let mode=0,raf=0,last=0,quiz=null,drag=null,score=0;
+const moving=()=>Object.keys(V).some(k=>V[k]!==T[k]);
+function go(obj){Object.assign(T,obj);if(still)Object.assign(V,T);if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){
+ const dt=Math.min((now-last)/1000,.032);last=now;const w=2*Math.PI/.55;
+ for(const k in V){let v=vel[k]||0;v+=(-w*w*(V[k]-T[k])-2*w*v)*dt;V[k]+=v*dt;
+  if(Math.abs(V[k]-T[k])<.004&&Math.abs(v)<.05){V[k]=T[k];v=0}vel[k]=v}
+ draw();raf=moving()?requestAnimationFrame(tick):0;
+}
+function halt(k){T[k]=V[k];vel[k]=0}
+const F=(x,z)=>[180+28*x,220-28*z];
+const H=(x,y)=>{const r=V.t*Math.PI/180,c=Math.cos(r);return[180+28*x-14*y*c,220+28*y*(.9*c+Math.sin(r))]};
+const S=(x,y,z)=>[180+28*x-14*y,220-28*z+25*y];
+const line=(p,q,col='var(--soft)',dash='4 3',w=1.3)=>`<path d="M${p}L${q}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}" fill="none"/>`;
+const dot=(p,col,r=5)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${col}"/>`;
+const txt=(p,s,dx=8,dy=-6)=>`<text x="${p[0]+dx}" y="${p[1]+dy}">${s}</text>`;
+const grip=(p,id)=>`<circle data-h="${id}" cx="${p[0]}" cy="${p[1]}" r="20" fill="transparent" style="cursor:grab"/>`;
+function draw(){
+ const flat=V.t/90,air=1-flat;
+ let g=`<polygon points="${[H(-4.5,-4),H(4.5,-4),H(4.5,4),H(-4.5,4)].join(' ')}" fill="var(--h)" fill-opacity=".12" stroke="var(--h)"/><rect x="54" y="108" width="252" height="224" fill="var(--f)" fill-opacity=".09" stroke="var(--f)"/>`;
+ g+=line(F(-5,0),F(5,0),'var(--ink)','none',2.5)+txt(F(-5,0),'x',-12,5)+txt(F(5,0),'y',4,5);
+ g+=`<text x="60" y="126" style="fill:var(--f)">الجبهي</text><text x="${H(3,3.6)[0]-20}" y="${H(3,3.6)[1]}" style="fill:var(--h)">الأفقي</text>`;
+ const n=mode==2?2:1;let top='';
+ for(let i=0;i<n;i++){
+  const x=V['x'+i],y=V['y'+i],z=V['z'+i],N=i?'b':'a',A=S(x,y,z),h=H(x,y),f=F(x,z),m=F(x,0);
+  g+=line(f,m)+line(m,h)+`<g opacity="${air}">${line(A,f)+line(A,h)+dot(A,'var(--red)',6)+txt(A,N.toUpperCase(),-18)}</g>`;
+  g+=dot(h,'var(--h)')+dot(f,'var(--f)')+txt(h,N,-16,14)+txt(f,N+"'");
+  top+=grip(h,'h'+i)+grip(f,'f'+i);
+ }
+ if(n==2){
+  const a=H(V.x0,V.y0),b=H(V.x1,V.y1);
+  g+=line(a,b,'var(--h)','none',2.5)+line(F(V.x0,V.z0),F(V.x1,V.z1),'var(--f)','none',2.5);
+  g+=`<g opacity="${air}">${line(S(V.x0,V.y0,V.z0),S(V.x1,V.y1,V.z1),'var(--red)','none',3)}</g>`;
+  const dz=V.z1-V.z0,dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+  if(V.t>75&&len>1&&Math.abs(dz)>.1){
+   let nx=-dy/len,ny=dx/len;if(nx*(180-b[0])+ny*(220-b[1])<0){nx=-nx;ny=-ny}
+   const B=[b[0]+nx*28*Math.abs(dz),b[1]+ny*28*Math.abs(dz)];
+   g+=`<g opacity="${(V.t-75)/15}">${line(b,B,'var(--red)')+line(a,B,'var(--red)','none',2.5)+txt(B,'B₁')}</g>`;
+  }
+  trace().forEach(q=>{const p=q.n=='h'?H(q.x,q.y):F(q.x,q.z);if(Math.abs(q.x)<=5&&Math.abs(q.y)<=5&&Math.abs(q.z)<=5)g+=`<rect x="${p[0]-4}" y="${p[1]-4}" width="8" height="8" fill="var(--ink)"/>`+txt(p,q.n=='h'?'h':"v'",6,16)});
+ }
+ svg.innerHTML=g+(quiz&&quiz.kind=='id'?'':top);
+ $('t').value=V.t;$('deg').textContent=Math.round(V.t)+'°';
+ $('play').textContent=V.t!==T.t?'وقّف':T.t>=89?'افتح':'اطوي';
+ readout();
+}
+function trace(){
+ const p=i=>({x:T['x'+i],y:T['y'+i],z:T['z'+i]}),a=p(0),b=p(1),out=[];
+ for(const[n,k]of[['h','z'],['v','y']]){if(a[k]===b[k])continue;const u=a[k]/(a[k]-b[k]);const q={n};for(const c of'xyz')q[c]=a[c]+u*(b[c]-a[c]);out.push(q)}
+ return out;
+}
+const fmt=v=>`<bdi dir="ltr">${+v.toFixed(2)}</bdi>`;
+const where=(y,z)=>!y&&!z?'على خط الأرض':!z?'على المستوي الأفقي':!y?'على المستوي الجبهي':z>0?(y>0?'الزاوية الأولى: قدّام الجبهي وفوق الأفقي':'الزاوية الثانية: ورا الجبهي وفوق الأفقي'):(y<0?'الزاوية الثالثة: ورا الجبهي وتحت الأفقي':'الزاوية الرابعة: قدّام الجبهي وتحت الأفقي');
+function readout(){
+ for(const e of document.querySelectorAll('[data-k]')){const k=e.dataset.k;if(e.value!=T[k])e.value=T[k];e.nextElementSibling.textContent=+(+T[k]).toFixed(2)}
+ const o=$('out');if(!o)return;let h='';
+ if(mode==1)h=`<b>${where(T.y0,T.z0)}</b><br>على اللوحة المطوية: <bdi>a'</bdi> ${T.z0>0?'فوق':T.z0<0?'تحت':'على'} خط الأرض بـ ${fmt(Math.abs(T.z0))}، و <bdi>a</bdi> ${T.y0>0?'تحته':T.y0<0?'فوقه':'عليه'} بـ ${fmt(Math.abs(T.y0))}.`;
+ if(mode==2){
+  const dx=T.x1-T.x0,dy=T.y1-T.y0,dz=T.z1-T.z0,p=Math.hypot(dx,dy),q=Math.hypot(dx,dz),L=Math.hypot(dx,dy,dz);
+  const kind=!L?'النقطتين منطبقتين':!dy&&!dz?'موازي لخط الأرض':!dx&&!dy?'شاقولي (عمودي على الأفقي)':!dx&&!dz?'عمودي على الجبهي':!dz?'أفقي: ab بطوله الحقيقي':!dy?"جبهي: a'b' بطوله الحقيقي":!dx?'جانبي':'مستقيم كيفي';
+  h=`<b>${kind}</b><br>طول ab: ${fmt(p)}<br>طول a'b': ${fmt(q)}<br>الطول الحقيقي: <b>${fmt(L)}</b>`;
+  if(L)h+=`<br>الميل على الأفقي: ${fmt(Math.atan2(Math.abs(dz),p)*180/Math.PI)}°<br>الميل على الجبهي: ${fmt(Math.atan2(Math.abs(dy),q)*180/Math.PI)}°`;
+  for(const r of trace())h+=`<br>${r.n=='h'?'الأثر الأفقي h':'الأثر الجبهي v'}: (${fmt(r.x)}، ${fmt(r.y)}، ${fmt(r.z)})`;
+  h+=`<p class="muted">اطوي للآخر: المثلث الأحمر ضلعه ab، وضلعه القائم فرق الارتفاع، ووتره <bdi>aB₁</bdi> هو الطول الحقيقي.</p>`;
+ }
+ if(h!==o.last)o.innerHTML=o.last=h;
+}
+const sliders=i=>['x:الفاصلة','y:البعد','z:الارتفاع'].map(s=>{const[k,n]=s.split(':');return`<label class="row"><span style="width:64px">${n}</span><input type="range" min="-4" max="4" step=".5" data-k="${k+i}"><b class="n"></b></label>`}).join('');
+const names=['الفكرة','النقطة','المستقيم','تمرين','السبورة'];
+function setMode(m){
+ mode=m;quiz=null;$('nav').style.setProperty('--i',m);$('lesson').hidden=m==4;$('board').hidden=m!=4;
+ if(m==4){[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==m));dispatchEvent(new Event('resize'));return}
+ [...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==m));
+ const P=$('panel');
+ if(m==0)P.innerHTML=`<p>مستويين متعامدين: <b style="color:var(--f)">الجبهي</b> واقف و<b style="color:var(--h)">الأفقي</b> نايم، وخط تقاطعهم هو خط الأرض <bdi>xy</bdi>.</p><p><bdi>a</bdi> ظل النقطة على الأفقي (منظر من فوق)، و <bdi>a'</bdi> ظلها على الجبهي (منظر من قدّام).</p><p>لف الأفقي 90° حول <bdi>xy</bdi> بتطلع <b>الملحمة</b>. النقطة A ما بتنرسم فيها، بس مساقطها بتحددها.</p>`;
+ if(m==1)P.innerHTML=`<div class="grid">${['أولى:2,3','ثانية:-2,3','ثالثة:-2,-3','رابعة:2,-3'].map(s=>{const[n,v]=s.split(':');return`<button data-p="${v}">زاوية ${n}</button>`}).join('')}</div>${sliders(0)}<div class="out" id="out"></div>`;
+ if(m==2)P.innerHTML=`<div class="grid">${['كيفي:1,2,3,-2.5,3,1','أفقي:2,1,2,-2,3,2','جبهي:2,2,3,-2,2,1','شاقولي:1,2,3,1,2,.5'].map(s=>{const[n,v]=s.split(':');return`<button data-l="${v}">${n}</button>`}).join('')}</div><b>النقطة A</b>${sliders(0)}<b>النقطة B</b>${sliders(1)}<div class="out" id="out"></div>`;
+ if(m==3)ask();
+ $('t').disabled=$('play').disabled=!!(quiz&&quiz.kind=='id');
+ draw();
+}
+function ask(){
+ const r=()=>(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*3));
+ const kind=quiz&&quiz.kind=='put'?'id':'put';
+ quiz={kind,x:r(),y:r(),z:r()};const q=quiz;
+ $('t').disabled=$('play').disabled=kind=='id';
+ if(kind=='put'){go({x0:0,y0:1,z0:1,t:90});$('panel').innerHTML=`<p>حط النقطة <bdi dir="ltr">A(${q.x}, ${q.y}, ${q.z})</bdi> بسحب <bdi>a</bdi> و <bdi>a'</bdi>.<br><span class="muted">الترتيب: فاصلة، بعد، ارتفاع. كل مربع واحد = 1، والبداية بنص خط الأرض.</span></p><button id="check">تحقق</button> <button id="next">سؤال تاني</button><p id="msg" aria-live="polite"></p>`}
+ else{go({x0:q.x,y0:q.y,z0:q.z,t:90});$('panel').innerHTML=`<p>بأي زاوية زوجية النقطة A؟</p><div class="grid">${['الأولى','الثانية','الثالثة','الرابعة'].map(n=>`<button data-a="${n}">${n}</button>`).join('')}</div><button id="next">سؤال تاني</button><p id="msg" aria-live="polite"></p>`}
+}
+$('panel').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){const[y,z]=d.p.split(',').map(Number);go({y0:y,z0:z})}
+ if(d.l){const v=d.l.split(',').map(Number);go({x0:v[0],y0:v[1],z0:v[2],x1:v[3],y1:v[4],z1:v[5]})}
+ if(b.id=='next'){ask();draw()}
+ if(b.id=='check'){
+  const bad=[['x','الفاصلة'],['y','البعد'],['z','الارتفاع']].filter(([k])=>T[k+'0']!==quiz[k]).map(a=>a[1]);
+  if(!bad.length&&!quiz.done){quiz.done=1;score++}
+  $('msg').textContent=bad.length?'لسا في غلط بـ: '+bad.join(' و')+'.':'صح. مجموعك '+score+'. افتح الطي وشوفها بالفراغ.';
+ }
+ if(d.a){
+  const right=quiz.z>0?(quiz.y>0?'الأولى':'الثانية'):(quiz.y<0?'الثالثة':'الرابعة');
+  if(d.a==right){if(!quiz.done){quiz.done=1;score++}$('t').disabled=$('play').disabled=false;go({t:0});$('msg').textContent='صح. مجموعك '+score+'.'}
+  else{quiz.done=1;$('msg').textContent="لأ. طلّع وين a' (ارتفاع) و a (بعد) بالنسبة لخط الأرض."}
+ }
+};
+$('panel').oninput=e=>{const k=e.target.dataset.k;if(k){T[k]=V[k]=+e.target.value;vel[k]=0;draw()}};
+$('t').oninput=e=>{T.t=V.t=+e.target.value;vel.t=0;draw()};
+$('t').onpointerdown=()=>halt('t');
+$('play').onclick=()=>{if(V.t!==T.t){halt('t');draw()}else go({t:T.t>=89?0:90})};
+const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+svg.addEventListener('touchstart',e=>{if(e.target.dataset.h)e.preventDefault()},{passive:false});
+svg.onpointerdown=e=>{
+ if(quiz&&quiz.kind=='id')return;
+ for(const k in V)halt(k);
+ const id=e.target.dataset.h;if(!id){draw();return}
+ const k=id[0],i=id[1],p=pt(e),c=k=='h'?H(V['x'+i],V['y'+i]):F(V['x'+i],V['z'+i]);
+ drag={k,i,off:[c[0]-p[0],c[1]-p[1]]};svg.setPointerCapture(e.pointerId);
+};
+const clamp=v=>Math.max(-4,Math.min(4,v));
+svg.onpointermove=e=>{
+ if(!drag)return;const p=pt(e),X=p[0]+drag.off[0]-180,Y=p[1]+drag.off[1]-220,i=drag.i,o={};
+ if(drag.k=='f'){o['x'+i]=clamp(X/28);o['z'+i]=clamp(-Y/28)}
+ else{const r=V.t*Math.PI/180,c=Math.cos(r),y=clamp(Y/(28*(.9*c+Math.sin(r))));o['y'+i]=y;o['x'+i]=clamp((X+14*y*c)/28)}
+ Object.assign(V,o);Object.assign(T,o);draw();
+};
+svg.onpointerup=svg.onpointercancel=()=>{
+ if(!drag)return;const o={};for(const c of'xyz'){const k=c+drag.i;o[k]=Math.round(V[k]*2)/2||0}
+ drag=null;go(o);
+};
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>setMode(i);$('nav').append(b)});
+setMode(0);
+</script>
+<script>
+(()=>{
+const cv=$('cv'),g=cv.getContext('2d'),info=$('info');
+let D={p:[],l:[],s:[],n:0},hist=[],tool='pt',pend=null,chain=[],snap=1,ox=0,oy=0,k=32,W=0,Hh=0,msg='';
+try{const s=JSON.parse(localStorage.getItem('wasfi-board'));if(s&&s.p)D=s}catch(e){}
+const store=()=>{try{localStorage.setItem('wasfi-board',JSON.stringify(D))}catch(e){}};
+const mark=()=>{hist.push(JSON.stringify(D));if(hist.length>100)hist.shift()};
+const f=v=>'\u2066'+(+v.toFixed(2))+'\u2069';
+let ft=90,fv=0,fraf=0,target=90;
+const cs=()=>{const r=ft*Math.PI/180;return[Math.cos(r),Math.sin(r)]};
+const pos=(p,kind)=>{const[c,s]=cs();return kind=='h'?[ox+(p.x-.5*p.y*c)*k,oy+p.y*(.9*c+s)*k]:kind=='A'?[ox+(p.x-.5*p.y)*k,oy+(.9*p.y-p.z)*k]:[ox+p.x*k,oy-p.z*k]};
+const world=(X,Y,kind)=>{const[c,s]=cs(),q=v=>Math.round(v/snap)*snap||0,v=(Y-oy)/k/(kind=='h'?.9*c+s:1);return[q((X-ox)/k+(kind=='h'?.5*v*c:0)),q(v)]};
+const sync=()=>{$('bt').value=ft;$('bdeg').textContent=Math.round(ft)+'°';$('bplay').textContent=fraf?'وقّف':ft>=89?'افتح':'اطوي';if(W)draw()};
+const stop=()=>{cancelAnimationFrame(fraf);fraf=0;fv=0;target=ft};
+function fold(to){target=to;if(still){ft=to;return sync()}let last=performance.now();const tick=now=>{const dt=Math.max(0,Math.min((now-last)/1000,.032)),w=10;last=now;fv+=(-w*w*(ft-target)-2*w*fv)*dt;ft+=fv*dt;if(Math.abs(ft-target)<.1&&Math.abs(fv)<1){ft=target;fv=0;fraf=0}else fraf=requestAnimationFrame(tick);sync()};fraf=requestAnimationFrame(tick);sync()}
+$('bplay').onclick=()=>{if(fraf){stop();sync()}else fold(ft>=89?0:90)};
+$('bt').oninput=e=>{stop();ft=target=+e.target.value;sync()};
+const hints={move:'اسحب الفراغ لتتحرك، قرّب بإصبعين، واسحب مسقط لتعدّله. المس خط لتعرف طوله.',pt:'المسة الأولى بتحط المسقط الأفقي a.',ln:'المس نقطتين موجودتين، أو حط نقاط جديدة (لمستين لكل نقطة).',sh:'حط الرؤوس بالترتيب، وارجع المس أول رأس لتسكّر الشكل.',del:'المس مسقط نقطة لتحذفها مع خطوطها.'};
+function say(){info.textContent=pend?'هلأ المس على الخط المتقطع لتحط المسقط الجبهي.':msg||hints[tool]}
+function draw(){
+ const css=getComputedStyle(document.documentElement),c=n=>css.getPropertyValue('--'+n).trim(),d=devicePixelRatio||1;
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,Hh);
+ const ln=(a,b,col,w=1,dash=[])=>{g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.stroke();g.setLineDash([])};
+ const tx=(s,x,y,col)=>{g.fillStyle=col;g.fillText(s,x,y)};
+ g.font="500 13px 'STIX Two Text','IBM Plex Sans Arabic',serif";g.textAlign='center';g.direction='ltr';
+ const step=[1,2,5,10,20].find(s=>s*k>=22)||50;
+ for(let i=Math.ceil(-ox/k);i<=(W-ox)/k;i++)if(k>=10||i%step==0)ln([Math.round(ox+i*k)+.5,0],[Math.round(ox+i*k)+.5,Hh],c('line'),i%5?.6:1.2);
+ for(let i=Math.ceil(-oy/k);i<=(Hh-oy)/k;i++)if(k>=10||i%step==0)ln([0,Math.round(oy+i*k)+.5],[W,Math.round(oy+i*k)+.5],c('line'),i%5?.6:1.2);
+ ln([0,oy],[W,oy],c('ink'),2.5);ln([ox,0],[ox,Hh],c('soft'),1.5);
+ const ly=Math.max(14,Math.min(Hh-6,oy+15)),lx=Math.max(16,Math.min(W-16,ox-13));
+ for(let i=Math.ceil(-ox/k/step)*step;i<=(W-ox)/k;i+=step)if(i)tx(i,ox+i*k,ly,c('ink'));
+ for(let i=Math.ceil(-oy/k/step)*step;i<=(Hh-oy)/k;i+=step)if(i)tx(Math.abs(i),lx,oy+i*k+4,c('ink'));
+ tx('0',ox-9,oy+15,c('ink'));tx('x',12,oy-6,c('ink'));tx('y',W-12,oy-6,c('ink'));
+ g.direction='rtl';tx('ارتفاع',ox+28,14,c('f'));tx('بعد',ox+22,Hh-8,c('h'));g.direction='ltr';
+ const P=i=>D.p.find(p=>p.id==i);
+ if(ft<89.5){g.beginPath();[[-8,-6],[8,-6],[8,6],[-8,6]].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](...pos({x,y},'h')));g.closePath();g.globalAlpha=.35*(1-ft/90);g.fillStyle=c('sage');g.fill();g.globalAlpha=1}
+ for(const kind of ['h','f']){
+  const col=c(kind);
+  for(const s of D.s){g.beginPath();s.forEach((i,j)=>g[j?'lineTo':'moveTo'](...pos(P(i),kind)));g.closePath();g.globalAlpha=.15;g.fillStyle=col;g.fill();g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=2.5;g.stroke()}
+  for(const[a,b]of D.l)ln(pos(P(a),kind),pos(P(b),kind),col,2.5);
+  for(let j=1;j<chain.length;j++)ln(pos(P(chain[j-1]),kind),pos(P(chain[j]),kind),c('red'),2);
+ }
+ g.font="italic 500 16px 'STIX Two Text',serif";
+ for(const p of D.p){
+  const a=pos(p,'h'),b=pos(p,'f');const m=pos({x:p.x,y:0},'h');ln(a,m,c('soft'),1,[4,3]);ln(m,b,c('soft'),1,[4,3]);
+  for(const[q,kind,nm]of[[a,'h',p.name.toLowerCase()],[b,'f',p.name.toLowerCase()+"'"]]){g.beginPath();g.arc(q[0],q[1],chain.includes(p.id)?7:5,0,7);g.fillStyle=c(chain.includes(p.id)?'red':kind);g.fill();tx(nm,q[0]+(kind=='h'?-12:12),q[1]-7,c('ink'))}
+ }
+ if(ft<89.5){const al=(1-ft/90)*.8,col=c('ink'),S=i=>pos(P(i),'A');g.globalAlpha=al;
+  for(const s of D.s){g.beginPath();s.forEach((i,j)=>g[j?'lineTo':'moveTo'](...S(i)));g.closePath();g.fillStyle=c('peach');g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke()}
+  for(const[a,b]of D.l)ln(S(a),S(b),col,3);
+  for(const p of D.p){const A=pos(p,'A');ln(A,pos(p,'h'),c('soft'),1,[2,3]);ln(A,pos(p,'f'),c('soft'),1,[2,3]);g.beginPath();g.arc(A[0],A[1],5,0,7);g.fillStyle=col;g.fill();tx(p.name,A[0]-10,A[1]-8,col)}
+  g.globalAlpha=1}
+ if(pend){const q=pos({x:pend.x,y:pend.y},'h');ln([ox+pend.x*k,0],[ox+pend.x*k,Hh],c('red'),1.5,[6,4]);g.beginPath();g.arc(q[0],q[1],6,0,7);g.fillStyle=c('red');g.fill()}
+ say();if(on3)r3();
+}
+function hit(X,Y){let best=null,m=22;for(const p of D.p)for(const kind of['h','f']){const q=pos(p,kind),d=Math.hypot(q[0]-X,q[1]-Y);if(d<m){m=d;best={p,kind}}}return best}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+function shapeInfo(ids){
+ const q=ids.map(i=>D.p.find(p=>p.id==i)),n=[0,0,0];let per=0,plan=0;
+ q.forEach((a,i)=>{const b=q[(i+1)%q.length];n[0]+=a.y*b.z-a.z*b.y;n[1]+=a.z*b.x-a.x*b.z;n[2]+=a.x*b.y-a.y*b.x;per+=dist(a,b);plan+=a.x*b.y-a.y*b.x});
+ const L=Math.hypot(...n),o=q[0];
+ if(L<1e-9)return 'الرؤوس على استقامة وحدة أو الشكل متقاطع، جرّب ترتيب تاني.';
+ const flat=q.every(p=>Math.abs(n[0]*(p.x-o.x)+n[1]*(p.y-o.y)+n[2]*(p.z-o.z))/L<1e-6);
+ return flat?`المحيط الحقيقي ${f(per)}. المساحة الحقيقية ${f(L/2)}، ومساحة المسقط الأفقي ${f(Math.abs(plan)/2)} (للشكل غير المتقاطع).`:`المحيط ${f(per)}. الرؤوس مو بمستوي واحد، فما إله مساحة مستوية.`;
+}
+function use(id){
+ const p=D.p.find(p=>p.id==id);msg=`${p.name}: فاصلة ${f(p.x)}، بعد ${f(p.y)}، ارتفاع ${f(p.z)}`;
+ if(tool=='ln'){if(chain[0]==id)return;chain.push(id);if(chain.length==2){mark();D.l.push(chain);msg=`الطول الحقيقي ${D.p.find(p=>p.id==chain[0]).name}${p.name} = ${f(dist(D.p.find(p=>p.id==chain[0]),p))}`;chain=[]}}
+ if(tool=='sh'){if(id==chain[0]&&chain.length>2){mark();D.s.push(chain);msg=shapeInfo(chain);chain=[]}else if(!chain.includes(id))chain.push(id)}
+}
+function tap(X,Y){
+ const h=hit(X,Y),[x,v]=world(X,Y,pend?'f':'h');msg='';
+ if(pend){mark();const i=D.n++,p={id:i,name:String.fromCharCode(65+i%26)+(i>25?Math.floor(i/26):''),x:pend.x,y:pend.y,z:-v||0};D.p.push(p);pend=null;use(p.id)}
+ else if(tool=='del'){if(h){mark();const i=h.p.id;D.p=D.p.filter(p=>p.id!=i);D.l=D.l.filter(l=>!l.includes(i));D.s=D.s.filter(s=>!s.includes(i))}}
+ else if(h)use(h.p.id);
+ else if(tool!='move')pend={x,y:v};
+ else{
+  const near=(a,b)=>['h','f'].some(kind=>{const A=pos(D.p.find(p=>p.id==a),kind),B=pos(D.p.find(p=>p.id==b),kind),dx=B[0]-A[0],dy=B[1]-A[1],t=Math.max(0,Math.min(1,((X-A[0])*dx+(Y-A[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(A[0]+t*dx-X,A[1]+t*dy-Y)<14});
+  const l=D.l.find(l=>near(...l)),s=D.s.find(s=>s.some((i,j)=>near(i,s[(j+1)%s.length])));
+  if(l)msg=`الطول الحقيقي = ${f(dist(...l.map(i=>D.p.find(p=>p.id==i))))}`;else if(s)msg=shapeInfo(s);
+ }
+ store();draw();
+}
+const ptr=new Map();let st=null;
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left-cv.clientLeft,e.clientY-r.top-cv.clientTop]};
+const zoom=(z,X,Y)=>{const nk=Math.max(5,Math.min(120,k*z));ox=X-(X-ox)*nk/k;oy=Y-(Y-oy)*nk/k;k=nk};
+cv.onpointerdown=e=>{if(fraf){stop();sync()}cv.setPointerCapture(e.pointerId);const q=at(e);ptr.set(e.pointerId,q);if(ptr.size==1)st={from:q,hit:tool=='move'?hit(...q):null,moved:false,multi:false};else if(st)st.multi=true};
+cv.onpointermove=e=>{
+ const old=ptr.get(e.pointerId);if(!old||!st)return;const q=at(e);
+ if(ptr.size==2){const o=[...ptr].find(([id])=>id!=e.pointerId)[1],d0=Math.hypot(old[0]-o[0],old[1]-o[1]),d1=Math.hypot(q[0]-o[0],q[1]-o[1]);ox+=(q[0]-old[0])/2;oy+=(q[1]-old[1])/2;if(d0>0)zoom(d1/d0,(q[0]+o[0])/2,(q[1]+o[1])/2)}
+ else{
+  if(!st.moved&&Math.hypot(q[0]-st.from[0],q[1]-st.from[1])<8)return;
+  if(st.hit&&!st.multi){if(!st.moved)mark();const[x,v]=world(...q,st.hit.kind),p=st.hit.p;p.x=x;if(st.hit.kind=='h')p.y=v;else p.z=-v||0;msg=`${p.name}: فاصلة ${f(p.x)}، بعد ${f(p.y)}، ارتفاع ${f(p.z)}`}
+  else{const from=st.moved?old:st.from;ox+=q[0]-from[0];oy+=q[1]-from[1]}
+  st.moved=true;
+ }
+ ptr.set(e.pointerId,q);draw();
+};
+const end=e=>{if(!ptr.delete(e.pointerId))return;if(!ptr.size&&st){if(e.type=='pointerup'&&!st.moved&&!st.multi)tap(...at(e));else store();st=null}};
+cv.onpointerup=cv.onpointercancel=end;
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...at(e));draw()},{passive:false});
+function size(){if($('board').hidden||cv.hidden)return;const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!W){ox=w/2;oy=h/2}else{ox+=(w-W)/2;oy+=(h-Hh)/2}W=w;Hh=h;cv.width=w*d;cv.height=h*d;draw()}
+const reset=()=>{pend=null;chain=[];msg=''};
+const pick=t=>{tool=t;reset();document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));if(W)draw()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(b.dataset.t));
+$('bu').onclick=()=>{if(pend)pend=null;else if(chain.length)chain.pop();else if(hist.length){D=JSON.parse(hist.pop());store()}msg='';draw()};
+$('bs').onclick=()=>{snap=snap==1?.5:1;$('bs').textContent='القفز '+snap};
+$('bc').onclick=()=>{ox=W/2;oy=Hh/2;k=32;draw()};
+let on3=false,busy=false,leaving=false,T3,R,S,cam,root,hG,fade=[],labels=[],sig='',m=0,mv=0,mt=0,mraf=0,last3=0,az=.6,el=.42,zf=1,vaz=0;
+const v3=$('v3'),seg=document.querySelector('.bar.seg'),lerp=(a,b,u)=>a+(b-a)*u;
+const b3text=()=>$('b3').textContent=on3&&!leaving?'ارجع للملحمة':'شوف بالـ3D';
+async function open3d(){
+ if(busy)return;
+ if(!D.p.length){msg='ارسم نقطة أو شكل أول، أو جرّب مثال السقف.';return say()}
+ if(!R){busy=true;msg='عم حمّل المجسم…';say();
+  try{T3=await import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js');R=new T3.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,3));v3.append(R.domElement);cam=new T3.OrthographicCamera();S=new T3.Scene()}
+  catch(e){msg='ما قدرت شغّل العرض ثلاثي الأبعاد. تأكد من النت وجرّب كمان مرة.';return say()}
+  finally{busy=false}}
+ stop();pend=null;chain=[];on3=true;leaving=false;m=mv=0;mt=1;az=.6;el=.42;zf=1;sig='';
+ cv.hidden=true;v3.hidden=false;seg.hidden=true;b3text();
+ msg='اسحب لتدوّر، وقرّب بإصبعين.'+(D.s.length?' '+shapeInfo(D.s[D.s.length-1]):'');
+ say();fold(0);kick();
+}
+function close3d(){leaving=true;mt=0;vaz=0;az=Math.atan2(Math.sin(az),Math.cos(az));b3text();fold(90);kick()}
+function finish(){on3=leaving=false;cancelAnimationFrame(mraf);mraf=0;v3.hidden=true;cv.hidden=false;seg.hidden=false;msg='';b3text();size()}
+function kick(){if(!mraf){last3=performance.now();mraf=requestAnimationFrame(frame)}}
+function frame(now){
+ const dt=Math.max(0,Math.min((now-last3)/1000,.032));last3=now;
+ if(still){m=mt;mv=0;vaz=0}
+ mv+=(-90*(m-mt)-19*mv)*dt;m+=mv*dt;if(Math.abs(m-mt)<.002&&Math.abs(mv)<.02){m=mt;mv=0}
+ az+=vaz*dt;vaz*=Math.exp(-4*dt);if(Math.abs(vaz)<.03)vaz=0;
+ mraf=0;r3();
+ if(leaving&&m===0&&ft===90&&!fraf)finish();else if(leaving||m!==mt||vaz)mraf=requestAnimationFrame(frame);
+}
+function build(){
+ if(root){root.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}});S.remove(root)}
+ root=new T3.Group();hG=new T3.Group();const fG=new T3.Group(),sG=new T3.Group();root.add(hG,fG,sG);S.add(root);fade=[];labels=[];
+ const css=getComputedStyle(document.documentElement),c=n=>css.getPropertyValue('--'+n).trim(),V=(x,y,z)=>new T3.Vector3(x,y,z);
+ const mat=(col,op,f)=>{const x=new T3.MeshBasicMaterial({color:c(col),transparent:f||op<1,opacity:op,side:T3.DoubleSide,depthWrite:op==1&&!f});if(f){x.userData.op=op;fade.push(x)}return x};
+ const put=(g,geo,x)=>{const me=new T3.Mesh(geo,x);g.add(me);return me};
+ const bar=(g,a,b,col,r,f)=>{const d=b.clone().sub(a),L=d.length();if(L<1e-6)return;const me=put(g,new T3.CylinderGeometry(r,r,L,12),mat(col,1,f));me.position.copy(a).add(b).multiplyScalar(.5);me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())};
+ const ball=(g,p,col,r,f)=>put(g,new T3.SphereGeometry(r,20,14),mat(col,1,f)).position.copy(p);
+ const label=(g,t,p,f)=>{const l=document.createElement('canvas');l.width=l.height=128;const x=l.getContext('2d');x.font="italic 600 68px 'STIX Two Text',serif";x.lineWidth=10;x.strokeStyle=c('sheet');x.strokeText(t,30,76);x.fillStyle=c('plum');x.fillText(t,30,76);const tex=new T3.CanvasTexture(l);tex.colorSpace=T3.SRGBColorSpace;const s=new T3.Sprite(new T3.SpriteMaterial({map:tex,transparent:true,depthTest:false}));if(f){s.material.userData.op=1;fade.push(s.material)}s.center.set(0,0);s.position.copy(p);g.add(s);labels.push(s)};
+ const face=(g,q,col,op,f)=>{const n=V(0,0,0);q.forEach((a,i)=>{const b=q[(i+1)%q.length];n.x+=(a.y-b.y)*(a.z+b.z);n.y+=(a.z-b.z)*(a.x+b.x);n.z+=(a.x-b.x)*(a.y+b.y)});const X=Math.abs(n.x),Y=Math.abs(n.y),Z=Math.abs(n.z);if(X+Y+Z<1e-6)return;const two=q.map(p=>X>=Y&&X>=Z?new T3.Vector2(p.y,p.z):Y>=Z?new T3.Vector2(p.x,p.z):new T3.Vector2(p.x,p.y));const geo=new T3.BufferGeometry().setFromPoints(q);geo.setIndex(T3.ShapeUtils.triangulateShape(two,[]).flat());put(g,geo,mat(col,op,f))};
+ const N=Math.ceil(Math.max(4,...D.p.flatMap(p=>[Math.abs(p.x),Math.abs(p.y),Math.abs(p.z)])))+1;
+ for(const[g,col,isH]of[[hG,'sage',1],[fG,'peach',0]]){const pl=put(g,new T3.PlaneGeometry(2*N,2*N),mat(col,.22));const gr=new T3.GridHelper(2*N,2*N,c('line'),c('line'));if(isH)pl.rotation.x=Math.PI/2;else gr.rotation.x=Math.PI/2;g.add(gr)}
+ bar(root,V(-N,0,0),V(N,0,0),'plum',.05);
+ const P=id=>D.p.find(p=>p.id==id),sp=p=>V(p.x,p.z,p.y),hp=p=>V(p.x,0,p.y),fp=p=>V(p.x,p.z,0);
+ const views=[[sG,sp,'plum',.07,true],[hG,hp,'h',.045,false],[fG,fp,'f',.045,false]];
+ for(const[g,at,col,r,f]of views){
+  for(const s of D.s){const q=s.map(i=>at(P(i)));face(g,q,f?'peach':col,f?.85:.2,f);q.forEach((a,i)=>bar(g,a,q[(i+1)%q.length],col,r,f))}
+  for(const[a,b]of D.l)bar(g,at(P(a)),at(P(b)),col,r,f);
+  for(const p of D.p){ball(g,at(p),col,f?.15:.11,f);const n=p.name.toLowerCase();label(g,f?p.name:g===hG?n:n+"'",at(p),f)}
+ }
+ for(const p of D.p){bar(sG,sp(p),hp(p),'soft',.015,true);bar(sG,sp(p),fp(p),'soft',.015,true)}
+}
+function r3(){
+ if(!on3||$('board').hidden)return;
+ const w=v3.clientWidth,h=v3.clientHeight;if(R.domElement.clientWidth!=w||R.domElement.clientHeight!=h)R.setSize(w,h);
+ const now=JSON.stringify(D);if(now!=sig){sig=now;build()}
+ hG.rotation.x=ft*Math.PI/180;
+ const pts=D.p.length?D.p:[{x:0,y:0,z:0}],mid=k_=>(Math.min(0,...pts.map(p=>p[k_]))+Math.max(0,...pts.map(p=>p[k_])))/2,cx=mid('x'),cy=mid('z'),cz=mid('y');
+ const rad=Math.max(4,...pts.map(p=>Math.hypot(p.x-cx,p.z-cy,p.y-cz)));
+ const u=Math.max(0,Math.min(1,m)),s=lerp(k,Math.min(w,h)/(2.5*rad)*zf,u),tx=lerp((W/2-ox)/k,cx,u),ty=lerp((oy-Hh/2)/k,cy,u),tz=cz*u,a=az*u,e=el*u;
+ Object.assign(cam,{left:-w/2/s,right:w/2/s,top:h/2/s,bottom:-h/2/s,near:.1,far:2000});
+ cam.position.set(tx+500*Math.sin(a)*Math.cos(e),ty+500*Math.sin(e),tz+500*Math.cos(a)*Math.cos(e));cam.lookAt(tx,ty,tz);cam.updateProjectionMatrix();
+ for(const l of labels)l.scale.setScalar(36/s);
+ const o=Math.max(0,1-ft/90);for(const x of fade){x.opacity=x.userData.op*o;x.visible=o>.01}
+ R.render(S,cam);
+}
+const p3=new Map();let t3=0;
+v3.onpointerdown=e=>{v3.setPointerCapture(e.pointerId);p3.set(e.pointerId,[e.clientX,e.clientY]);vaz=0;t3=e.timeStamp;if(leaving){leaving=false;stop();sync();mt=1;b3text();kick()}};
+v3.onpointermove=e=>{const old=p3.get(e.pointerId);if(!old)return;const q=[e.clientX,e.clientY];
+ if(p3.size==2){const o=[...p3].find(([id])=>id!=e.pointerId)[1],d0=Math.hypot(old[0]-o[0],old[1]-o[1]);if(d0>0)zf=Math.max(.3,Math.min(5,zf*Math.hypot(q[0]-o[0],q[1]-o[1])/d0));vaz=0}
+ else{const dx=q[0]-old[0],dt=Math.max(8,e.timeStamp-t3)/1000;az-=dx*.01;el=Math.max(-1.4,Math.min(1.4,el+(q[1]-old[1])*.01));vaz=Math.max(-6,Math.min(6,-dx*.01/dt))}
+ t3=e.timeStamp;p3.set(e.pointerId,q);r3()};
+v3.onpointerup=v3.onpointercancel=e=>{p3.delete(e.pointerId);if(e.timeStamp-t3>80)vaz=0;if(vaz)kick()};
+v3.addEventListener('wheel',e=>{e.preventDefault();zf=Math.max(.3,Math.min(5,zf*Math.exp(-e.deltaY*.0015)));r3()},{passive:false});
+addEventListener('resize',r3);
+$('b3').onclick=()=>{if(!on3)open3d();else if(leaving){leaving=false;mt=1;b3text();fold(0);kick()}else close3d()};
+$('broof').onclick=()=>{mark();D={p:[[-3,1,2],[3,1,2],[3,4,4],[-3,4,4]].map(([x,y,z],id)=>({id,name:'ABCD'[id],x,y,z})),l:[],s:[[0,1,2,3]],n:4};reset();msg=shapeInfo([0,1,2,3]);k=Math.max(5,Math.min(W/10,Hh/11));ox=W/2;oy=Hh/2;store();draw()};
+let arm=0;
+$('wipe').onclick=()=>{const b=$('wipe');if(!arm){b.textContent='اضغط كمان مرة للمسح';arm=setTimeout(()=>{arm=0;b.textContent='مسح الكل'},2500);return}
+ clearTimeout(arm);arm=0;b.textContent='مسح الكل';if(on3)finish();mark();D={p:[],l:[],s:[],n:0};reset();store();stop();ft=target=90;ox=W/2;oy=Hh/2;k=32;sync();
+ score=0;go({t:0,x0:1,y0:2,z0:3,x1:-2.5,y1:3,z1:1});if(mode!=4)setMode(mode)};
+addEventListener('resize',size);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>W&&draw());
+pick('pt');
+document.fonts&&document.fonts.load("italic 500 16px 'STIX Two Text'").then(()=>W&&draw());
+})();
+</script>
+</body>
+</html>
