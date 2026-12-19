@@ -5,8 +5,6 @@
 **الموقع:** https://nahass87868.github.io/almoalem-alwasfi-beedak/
 
 ## التشغيل
-
-يتطلب Node.js 22.6 أو أحدث.
 ```
 npm install
 npm run dev      # تطوير

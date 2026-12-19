@@ -2,6 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {shapeInfo,traces,normal,dist,f} from '../src/geometry.ts'
+import {clean} from '../src/state.ts'
 import type {Drawing} from '../src/state.ts'
 const mk=(pts:number[][],l:number[][],s:number[][],t:string[]=[]):Drawing=>({p:pts.map(([x,y,z],id)=>({id,name:'ABCDE'[id]!,x:x!,y:y!,z:z!})),l,s,n:pts.length,t})
 const roof=mk([[-3,1,2],[3,1,2],[3,4,4],[-3,4,4]],[],[[0,1,2,3]])
@@ -30,3 +31,7 @@ test('non-coplanar points: no plane',()=>{
   assert.equal(normal(q.p),null);assert.ok(shapeInfo(q,[0,1,2,3]).includes('مو بمستوي واحد'))})
 test('collinear points are reported, not computed',()=>
   assert.ok(shapeInfo(mk([[0,0,0],[1,1,1],[2,2,2]],[],[]),[0,1,2]).includes('استقامة')))
+test('saved data: dangling references and broken points are dropped, good data is kept',()=>{
+  const d=clean({p:[{id:0,name:'A',x:1,y:2,z:3},{id:1,name:'B',x:4,y:5,z:6},{id:2,name:'C'},{id:3,name:'D',x:NaN,y:0,z:0}],l:[[0,1],[0,9]],s:[[0,1,2],[0,1,7],[0,1]],n:1,t:['0-1','0-9','0-1-2']})
+  assert.deepEqual(d.p.map(q=>q.id),[0,1]);assert.deepEqual(d.l,[[0,1]]);assert.deepEqual(d.s,[]);assert.deepEqual(d.t,['0-1']);assert.equal(d.n,2)})
+test('saved data: garbage input gives an empty drawing',()=>assert.deepEqual(clean(null),{p:[],l:[],s:[],n:0,t:[]}))
